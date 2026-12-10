@@ -3,7 +3,7 @@
 - Estudiante: Karla Paola Mora Chavez
 - Matrícula: 24111217052
 - Dominio sorteado: Librería Páginas (Ficha A)
-- Nivel alcanzado: nivel 0
+- Nivel alcanzado: nivel 4
 
 ## Cómo ejecutar
 
