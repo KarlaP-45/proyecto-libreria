@@ -1,9 +1,9 @@
 # Prototipo de catálogo — Evaluación extraordinaria · Aplicaciones Web
 
-- Estudiante: (nombre completo, igual que en Classroom)
-- Matrícula:
-- Dominio sorteado:
-- Nivel alcanzado: (0 a 4)
+- Estudiante: Karla Paola Mora Chavez
+- Matrícula: 24111217052
+- Dominio sorteado: Librería Páginas (Ficha A)
+- Nivel alcanzado: nivel 0
 
 ## Cómo ejecutar
 
