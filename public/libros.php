@@ -1,9 +1,16 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../src/datos/RepositorioLibros.php';
+require_once __DIR__ . '/../src/config/conectar.php';
+require_once __DIR__ . '/../src/datos/LibroDAO.php';
 require_once __DIR__ . '/../src/funciones.php';
-$repositorio = new RepositorioLibros(__DIR__ . '/../datos/datos.json');
-$libros = $repositorio->obtenerTodos();
+try {
+    $dao = new LibroDAO(conectar());
+    $libros = $dao->obtenerTodos();
+} catch (AccesoDatosException $e) {
+    http_response_code(503);
+    echo '<h1>Servicio no disponible</h1><p>Intenta más tarde.</p>';
+    exit;
+}
 ?>
 <!doctype html>
 <html lang="es">

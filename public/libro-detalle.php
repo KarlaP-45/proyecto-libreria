@@ -1,11 +1,16 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../src/datos/RepositorioLibros.php';
+require_once __DIR__ . '/../src/config/conectar.php';
+require_once __DIR__ . '/../src/datos/LibroDAO.php';
 require_once __DIR__ . '/../src/funciones.php';
 $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
-$repositorio = new RepositorioLibros(__DIR__ . '/../datos/datos.json');
 try {
-    $libro = $repositorio->buscarPorId($id);
+    $dao = new LibroDAO(conectar());
+    $libro = $dao->buscarPorId($id);
+} catch (AccesoDatosException $e) {
+    http_response_code(503);
+    echo '<h1>Servicio no disponible</h1><p>Intenta más tarde.</p>';
+    exit;
 } catch (RuntimeException $e) {
     http_response_code(404);
     echo '<h1>Libro no encontrado</h1><p>Ese id no existe.</p><a href="libros.php">Volver al listado</a>';
